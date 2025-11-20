@@ -10,10 +10,10 @@
       system = "x86_64-linux";
     in {
       nixosConfigurations = {
-        nixos = nixpkgs.lib.nixosSystem {
+        ollama = nixpkgs.lib.nixosSystem {
           inherit system;
           modules = [
-            ./configuration.nix
+            ./hosts/ollama/configuration.nix
           ];
         };
       };
