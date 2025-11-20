@@ -44,6 +44,8 @@
   programs.firefox.enable = true;
 
   nixpkgs.config.allowUnfree = true;
+  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+
 
   environment.systemPackages = with pkgs; [
     neovim
@@ -52,5 +54,5 @@
 
   services.openssh.enable = true;
 
-  system.stateVersion = "25.05"; # Did you read the comment?
+  system.stateVersion = "25.05";
 }
