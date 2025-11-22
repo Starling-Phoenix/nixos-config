@@ -11,6 +11,7 @@
     ../../modules/packages/base.nix
     ../../modules/services/openssh.nix
     ../../modules/services/ollama.nix
+    ../../modules/services/opencode.nix
   ];
 
   networking.hostName = "ollama"; 

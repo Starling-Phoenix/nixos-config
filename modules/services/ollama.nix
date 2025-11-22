@@ -16,5 +16,8 @@
   environment.systemPackages = with pkgs; [
     ollama
   ];
+
+  networking.firewall.allowedTCPPorts = [ 11434 ];
+
 }
 
