@@ -6,6 +6,7 @@
     neovim
     git
     tree
+    btop
   ];
 
   programs.firefox.enable = true;

@@ -11,9 +11,10 @@
     ../../modules/packages/base.nix
     ../../modules/services/openssh.nix
     ../../modules/services/ollama.nix
-    ../../modules/services/opencode.nix
+#    ../../modules/services/opencode.nix
   ];
-
+  
+  nixpkgs.config.allowUnfree = true;
   networking.hostName = "ollama"; 
 
   users.users.star = {
@@ -26,4 +27,14 @@
   };
 
   system.stateVersion = "25.05";
+
+  services.xserver.videoDrivers = [ "nvidia" ];
+  hardware.nvidia = {
+    modesetting.enable = true;
+    nvidiaPersistenced = true;
+    powerManagement.enable = false;
+    open = false; # use proprietary driver
+};
+
+
 }
