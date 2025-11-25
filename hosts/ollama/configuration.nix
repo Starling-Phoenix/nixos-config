@@ -7,6 +7,7 @@
     ../../modules/system/locale.nix
     ../../modules/system/shell.nix
     ../../modules/desktop/gnome.nix
+    ../../modules/desktop/xkb.nix
     ../../modules/audio/audio.nix
     ../../modules/packages/base.nix
     ../../modules/services/openssh.nix
