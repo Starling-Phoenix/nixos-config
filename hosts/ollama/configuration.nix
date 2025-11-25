@@ -14,7 +14,6 @@
 #    ../../modules/services/opencode.nix
   ];
   
-  nixpkgs.config.allowUnfree = true;
   networking.hostName = "ollama"; 
 
   users.users.star = {
@@ -34,7 +33,7 @@
     nvidiaPersistenced = true;
     powerManagement.enable = false;
     open = false; # use proprietary driver
-};
+  };
 
 
 }

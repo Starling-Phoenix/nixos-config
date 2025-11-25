@@ -1,0 +1,21 @@
+FROM nixos/nix
+
+# Install Ollama, Python, Flask, and Requests properly
+RUN nix-env -iA nixpkgs.ollama \
+    nixpkgs.python3 \
+    nixpkgs.nodejs \
+    nixpkgs.python3Packages.flask \
+    nixpkgs.python3Packages.requests
+
+# Set up working directory
+WORKDIR /app
+
+# Copy Flask app
+COPY flask-app.py /app/
+
+# Expose necessary ports
+EXPOSE 5000 11434
+
+# Start both services
+CMD ["sh", "-c", "/root/.nix-profile/bin/ollama serve --host 0.0.0.0 & sleep 2 && python3 /app/flask-app.py"]
+
