@@ -27,15 +27,14 @@
 	    ./hosts/dual/configuration.nix
 	  ];
 	};
-      };
-
-    homeConfigurations = {
-        synthia = home-manager.lib.homeManagerConfiguration {
-	  inherit pkgs;
+        
+	wsl = lib.nixosSystem {
+	  system = x86;
 	  modules = [
-	    ./home/synthia.nix
+	    ./hosts/wsl/cofiguration.nix
 	  ];
-        };
+	};
+
       };
     };
 }

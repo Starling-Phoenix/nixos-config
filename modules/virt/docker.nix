@@ -1,11 +1,9 @@
 { config, pkgs, lib, ... }:
 
 {
-  # Enable Docker service
   virtualisation.docker.enable = true;
 
-  # Optional: Allow non-root users to use Docker (replace "your-user" with your username)
-  users.groups.docker.members = [ "synthia" ];
+  users.groups.docker.members = [ "star" ];
 
   environment.systemPackages = with pkgs; [
     docker
