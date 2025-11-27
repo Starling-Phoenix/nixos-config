@@ -3,10 +3,14 @@
   nixpkgs.config.allowUnfree = true;
 
   environment.systemPackages = with pkgs; [
-    neovim
-    git
     tree
-    btop
+    tofi
+    neovim
+    alacritty
+    tmux
+    firefox
+    git
+    htop
   ];
 
   programs.firefox.enable = true;

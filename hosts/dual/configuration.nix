@@ -1,28 +1,37 @@
-{ config, pkgs, ... }: {
-  imports = [
+{ config, pkgs, ... }:
+{
+  imports =
+    [ 
+      ./hardware-configuration.nix
       ../../modules/system/networking.nix
       ../../modules/system/locale.nix
       ../../modules/system/nix.nix
-      ./hardware-configuration.nix
-      ./../../modules/desktop/hypr.nix
+      ../../modules/system/shell.nix
       ../../modules/desktop/xkb.nix
+      ../../modules/desktop/hypr.nix
+      ../../modules/desktop/wlclip.nix
+      ../../modules/packages/base.nix
+      ../../modules/audio/audio.nix
+      ../../modules/services/openssh.nix
       ../../modules/ai/ollama.nix
       ../../modules/extras/games/steam.nix
-      ../../modules/core/wlclip.nix
       ../../modules/virt/docker.nix
     ];
   
-  services.getty.autologinUser = "synthia";
+  boot.loader.systemd-boot.enable = true;
+  boot.loader.efi.canTouchEfiVariables = true;
 
-  environment.systemPackages = with pkgs; [
-    tofi
-    neovim
-    alacritty
-    tmux
-    firefox
-    git
-    htop
-  ];
+  networking.hostName = "dual"; 
 
-  system.stateVersion = "23.11"; 
+  users.users.star = {
+    isNormalUser = true;
+    description = "star";
+    extraGroups = [ "networkmanager" "wheel" ];
+    packages = with pkgs; [
+    
+    ];
+  };
+
+  system.stateVersion = "24.11"; 
+
 }
