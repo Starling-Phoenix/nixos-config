@@ -24,8 +24,7 @@
         dual = lib.nixosSystem {
 	  system = x86;
 	  modules = [
-	    ./hosts/dual/configuration.nix
-	    ./hosts/dual/dual.nix
+	    ./hosts/dual/configuration2.nix
 	  ];
 	};
       };
