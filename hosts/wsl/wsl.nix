@@ -5,6 +5,6 @@
   ];
 
   wsl.enable = true;
-  wsl.defaultUser = "nixos";
+  wsl.defaultUser = "star";
   system.stateVersion = "24.11"; 
 }
