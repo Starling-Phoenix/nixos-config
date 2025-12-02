@@ -31,7 +31,7 @@
 	wsl = lib.nixosSystem {
 	  system = x86;
 	  modules = [
-	    ./hosts/wsl/cofiguration.nix
+	    ./hosts/wsl/configuration.nix
 	  ];
 	};
 
