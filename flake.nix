@@ -1,9 +1,11 @@
 {
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    xremap-flake.url = "github:xremap/nix-flake";
+    nixos-hardware.url = "github:NixOS/nixos-hardware";
   };
 
-  outputs = { self, nixpkgs, ... }@inputs:
+  outputs = { self, nixpkgs, nixos-hardware, ... }@inputs:
     let
       x86 = "x86_64-linux";
       lib = nixpkgs.lib;
@@ -30,6 +32,16 @@
 	    ./hosts/wsl/configuration.nix
 	  ];
 	};
+
+        Surface = lib.nixosSystem {
+          specialArgs = {inherit inputs; };
+          system = x86;
+	  modules = [
+            inputs.nixos-hardware.nixosModules.microsoft-surface-common
+            ./hosts/surface/configuration.nix 
+	    ./users/synthia/default.nix
+	  ];
+        };
 
       };
     };
