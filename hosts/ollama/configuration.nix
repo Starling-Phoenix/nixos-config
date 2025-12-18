@@ -1,7 +1,7 @@
 { config, pkgs, ... }:{
   imports =[
     ./hardware-configuration.nix
-    ../../modules/system/boot.nix
+    ../../modules/system/grub.nix
     ../../modules/system/nix.nix
     ../../modules/system/networking.nix
     ../../modules/system/locale.nix

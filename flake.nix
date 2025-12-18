@@ -3,6 +3,7 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     xremap-flake.url = "github:xremap/nix-flake";
     nixos-hardware.url = "github:NixOS/nixos-hardware";
+    stylix.url = "github:danth/stylix";
   };
 
   outputs = { self, nixpkgs, nixos-hardware, ... }@inputs:
@@ -20,9 +21,11 @@
         };
 	
         dual = lib.nixosSystem {
-	  system = x86;
+          specialArgs = {inherit inputs; };
+          system = x86;
 	  modules = [
 	    ./hosts/dual/configuration.nix
+	    inputs.stylix.nixosModules.stylix
 	  ];
 	};
         

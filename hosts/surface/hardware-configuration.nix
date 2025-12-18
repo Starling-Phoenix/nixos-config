@@ -5,6 +5,22 @@
     (modulesPath + "/installer/scan/not-detected.nix")
   ];
 
+  boot.kernelModules = [
+    "intel_ipts"
+    "surface_aggregator"
+    "surface_aggregator_registry"
+    "surface_hid"
+    "surface_hid_core"
+  ];
+
+  services.iptsd.enable = true;
+
+  services.blueman.enable = true;
+  hardware = {
+    bluetooth.enable = true;
+    bluetooth.powerOnBoot = true;
+  };
+  
   boot.initrd.availableKernelModules = [ "xhci_pci" "nvme" "usb_storage" "sd_mod" ];
   boot.initrd.kernelModules = [ ];
   boot.kernelModules = [ "kvm-intel" ];
