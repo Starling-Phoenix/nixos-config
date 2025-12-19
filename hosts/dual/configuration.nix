@@ -11,12 +11,20 @@
       ../../modules/desktop/xkb.nix
       ../../modules/desktop/hypr/hyprland.nix
       ../../modules/desktop/wlclip.nix
-      ../../modules/packages/base.nix
       ../../modules/audio/audio.nix
       ../../modules/services/openssh.nix
       #../../modules/ai/ollama.nix
       ../../modules/extras/games/steam.nix
       ../../modules/virt/docker.nix
+      ../../modules/browsers/firefox.nix
+      ../../modules/terminal/alacritty.nix
+      ../../modules/terminal/editors/nvim.nix
+      ../../modules/terminal/utils/git.nix
+      ../../modules/terminal/utils/htop.nix
+      ../../modules/terminal/utils/tmux.nix
+      ../../modules/terminal/utils/tree.nix
+      ../../modules/launcher/tofi.nix
+
     ];
 
   networking.hostName = "dual"; 

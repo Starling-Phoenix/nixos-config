@@ -9,11 +9,19 @@
     ../../modules/desktop/gnome.nix
     ../../modules/desktop/xkb.nix
     ../../modules/audio/audio.nix
-    ../../modules/packages/base.nix
     ../../modules/services/openssh.nix
     ../../modules/services/ollama.nix
 #    ../../modules/services/opencode.nix
-  ];
+    ../../modules/browsers/firefox.nix
+    ../../modules/terminal/alacritty.nix
+    ../../modules/terminal/editors/nvim.nix
+    ../../modules/terminal/utils/git.nix
+    ../../modules/terminal/utils/htop.nix
+    ../../modules/terminal/utils/tmux.nix
+    ../../modules/terminal/utils/tree.nix
+    ../../modules/launcher/tofi.nix
+
+];
   
   networking.hostName = "ollama"; 
 
