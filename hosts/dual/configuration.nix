@@ -16,7 +16,7 @@
       #../../modules/ai/ollama.nix
       ../../modules/extras/games/steam.nix
       ../../modules/virt/docker.nix
-      ../../modules/browsers/firefox.nix
+      ../../modules/browser/firefox.nix
       ../../modules/terminal/alacritty.nix
       ../../modules/terminal/editors/nvim.nix
       ../../modules/terminal/utils/git.nix

@@ -12,7 +12,7 @@
     ../../modules/services/openssh.nix
     ../../modules/services/ollama.nix
 #    ../../modules/services/opencode.nix
-    ../../modules/browsers/firefox.nix
+    ../../modules/browser/firefox.nix
     ../../modules/terminal/alacritty.nix
     ../../modules/terminal/editors/nvim.nix
     ../../modules/terminal/utils/git.nix
