@@ -13,13 +13,7 @@
     "surface_hid_core"
   ];
 
-  services.iptsd.enable = true;
-
-  services.blueman.enable = true;
-  hardware = {
-    bluetooth.enable = true;
-    bluetooth.powerOnBoot = true;
-  };
+  services.iptsd.enable = true; 
   
   boot.initrd.availableKernelModules = [ "xhci_pci" "nvme" "usb_storage" "sd_mod" ];
   boot.initrd.kernelModules = [ ];
