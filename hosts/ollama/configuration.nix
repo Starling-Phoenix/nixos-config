@@ -20,7 +20,7 @@
     ../../modules/terminal/utils/tmux.nix
     ../../modules/terminal/utils/tree.nix
     ../../modules/launcher/tofi.nix
-
+    ../../modules/services/syncthing.nix
 ];
   
   networking.hostName = "ollama"; 

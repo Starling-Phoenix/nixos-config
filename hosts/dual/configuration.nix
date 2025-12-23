@@ -14,6 +14,8 @@
       ../../modules/audio/audio.nix
       ../../modules/services/openssh.nix
       #../../modules/ai/ollama.nix
+      ../../modules/packages/fonts.nix
+      ../../modules/starship/starship.nix
       ../../modules/extras/games/steam.nix
       ../../modules/virt/docker.nix
       ../../modules/browser/firefox.nix
@@ -24,7 +26,7 @@
       ../../modules/terminal/utils/tmux.nix
       ../../modules/terminal/utils/tree.nix
       ../../modules/launcher/tofi.nix
-
+      ../../modules/services/syncthing.nix
     ];
 
   networking.hostName = "dual"; 
