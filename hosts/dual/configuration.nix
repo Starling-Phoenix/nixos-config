@@ -15,6 +15,7 @@
       ../../modules/services/openssh.nix
       #../../modules/ai/ollama.nix
       ../../modules/packages/fonts.nix
+      ../../modules/packages/discord.nix
       ../../modules/starship/starship.nix
       ../../modules/extras/games/steam.nix
       ../../modules/virt/docker.nix
