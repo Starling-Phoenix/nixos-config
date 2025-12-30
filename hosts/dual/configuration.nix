@@ -3,8 +3,9 @@
   imports =
     [ 
       ./hardware-configuration.nix
+      ../../modules/audio/audacity.nix
       ../../modules/audio/audio.nix
-      ../../moudles/audio/spotify.nix
+      ../../modules/audio/spotify.nix
       ../../modules/system/sysdboot.nix
       ../../modules/system/networking.nix
       ../../modules/system/locale.nix
