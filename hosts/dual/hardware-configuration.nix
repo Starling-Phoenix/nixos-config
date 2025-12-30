@@ -7,7 +7,7 @@
     [ (modulesPath + "/installer/scan/not-detected.nix")
     ];
 
-  hardware.opengl = {
+  hardware.graphics = {
     enable = true;
     extraPackages = with pkgs; [
       intel-media-driver   # For Gen8+ (Skylake and newer)

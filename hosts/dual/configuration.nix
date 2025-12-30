@@ -31,6 +31,8 @@
       ../../modules/terminal/utils/htop.nix
       ../../modules/terminal/utils/tmux.nix
       ../../modules/terminal/utils/tree.nix
+      ../../modules/video/kdenlive.nix
+      ../../modules/video/obs.nix
       ../../modules/launcher/tofi.nix
       ../../modules/services/syncthing.nix
     ];
