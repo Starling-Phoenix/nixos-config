@@ -9,7 +9,6 @@
     hyprpaper
     waybar
     brightnessctl
-    rustdesk
   ];
   stylix.image = ./neotokyo.png;
 }

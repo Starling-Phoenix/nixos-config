@@ -11,11 +11,14 @@
       ../../modules/desktop/xkb.nix
       ../../modules/desktop/hypr/hyprland.nix
       ../../modules/desktop/wlclip.nix
+      ../../modules/desktop/moonlight.nix
+      ../../modules/desktop/rustdeck.nix
       ../../modules/audio/audio.nix
       ../../modules/services/openssh.nix
       #../../modules/ai/ollama.nix
       ../../modules/packages/fonts.nix
       ../../modules/packages/discord.nix
+      ../../modules/packages/obsidian.nix
       ../../modules/starship/starship.nix
       ../../modules/extras/games/steam.nix
       ../../modules/virt/docker.nix
