@@ -3,6 +3,8 @@
   imports =
     [ 
       ./hardware-configuration.nix
+      ../../modules/audio/audio.nix
+      ../../moudles/audio/spotify.nix
       ../../modules/system/sysdboot.nix
       ../../modules/system/networking.nix
       ../../modules/system/locale.nix
@@ -12,8 +14,7 @@
       ../../modules/desktop/hypr/hyprland.nix
       ../../modules/desktop/wlclip.nix
       ../../modules/desktop/moonlight.nix
-      ../../modules/desktop/rustdeck.nix
-      ../../modules/audio/audio.nix
+      ../../modules/desktop/rustdesk.nix
       ../../modules/services/openssh.nix
       #../../modules/ai/ollama.nix
       ../../modules/packages/fonts.nix
