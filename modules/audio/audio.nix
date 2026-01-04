@@ -1,5 +1,8 @@
 { ... }:
 {
+  environment.systemPackages = with pkgs; [
+    pavucontrol
+  ];
   services.pulseaudio.enable = false;
 
   security.rtkit.enable = true;
