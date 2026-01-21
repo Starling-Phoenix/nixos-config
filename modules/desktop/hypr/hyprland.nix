@@ -5,7 +5,7 @@
   environment.systemPackages = with pkgs; [
     hypridle
     hyprland
-    hyprlock
+    #hyprlock
     hyprpaper
     waybar
     brightnessctl

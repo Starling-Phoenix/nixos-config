@@ -4,8 +4,11 @@
     xremap-flake.url = "github:xremap/nix-flake";
     nixos-hardware.url = "github:NixOS/nixos-hardware";
     stylix.url = "github:danth/stylix";
-  };
+    nixvim.url = "github:nix-community/nixvim";
+    nixvim.inputs.nixpkgs.follows = "nixpkgs";
 
+  };
+ 
   outputs = { self, nixpkgs, nixos-hardware, ... }@inputs:
     let
       x86 = "x86_64-linux";
@@ -26,6 +29,7 @@
 	  modules = [
 	    ./hosts/dual/configuration.nix
 	    inputs.stylix.nixosModules.stylix
+	    inputs.nixvim.nixosModules.default
 	  ];
 	};
         
