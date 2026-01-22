@@ -36,6 +36,7 @@
       ../../modules/video/obs.nix
       ../../modules/launcher/tofi.nix
       ../../modules/services/syncthing.nix
+      ../../modules/dev-tools/python.nix
     ];
 
   networking.hostName = "dual"; 

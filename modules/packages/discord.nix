@@ -17,5 +17,10 @@
   environment.variables = {
     DISCORD_ENABLE_HW_ACCELERATION = "1";
   };
+  nixpkgs.config.packageOverrides = pkgs: { 
+    discord = pkgs.discord.override { 
+      commandLineArgs = [ "--enable-features=UseOzonePlatform" "--ozone-platform=wayland" ]; 
+    };
+  };
 }
 

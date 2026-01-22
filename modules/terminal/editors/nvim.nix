@@ -115,7 +115,7 @@
       web-devicons.enable = true;
       lualine.enable = true;
       bufferline.enable = true;
-      alpha = { enable = true; layout = [ { type = "text"; val = [ " ███╗ ██╗██╗ ██╗██╗███╗ ███╗" " ████╗ ██║██║ ██║██║████╗ ████║" " ██╔██╗ ██║██║ ██║██║██╔████╔██║" " ██║╚██╗██║╚██╗ ██╔╝██║██║╚██╔╝██║" " ██║ ╚████║ ╚████╔╝ ██║██║ ╚═╝ ██║" " ╚═╝ ╚═══╝ ╚═══╝ ╚═╝╚═╝ ╚═╝" ]; opts = { position = "center"; hl = "Type"; }; } { type = "padding"; val = 2; } { type = "text"; val = "Press <leader>ff to find files"; opts = { position = "center"; hl = "Keyword"; }; } ]; }; 
+      alpha = { enable = true; settings.layout = [ { type = "text"; val = [ " ███╗ ██╗██╗ ██╗██╗███╗ ███╗" " ████╗ ██║██║ ██║██║████╗ ████║" " ██╔██╗ ██║██║ ██║██║██╔████╔██║" " ██║╚██╗██║╚██╗ ██╔╝██║██║╚██╔╝██║" " ██║ ╚████║ ╚████╔╝ ██║██║ ╚═╝ ██║" " ╚═╝ ╚═══╝ ╚═══╝ ╚═╝╚═╝ ╚═╝" ]; opts = { position = "center"; hl = "Type"; }; } { type = "padding"; val = 2; } { type = "text"; val = "Press <leader>ff to find files"; opts = { position = "center"; hl = "Keyword"; }; } ]; }; 
 
       ############################
       ## Git
@@ -131,14 +131,14 @@
     };
   };
   
-  extraLuaConfig = ''
-    vim.api.nvim_create_autocmd("FileType", {
-      pattern = { "markdown" },
-      callback = function()
-        vim.treesitter.start()
-      end,
-    })
-  '';
+#  extraLuaConfig = ''
+#    vim.api.nvim_create_autocmd("FileType", {
+#      pattern = { "markdown" },
+#      callback = function()
+#        vim.treesitter.start()
+#      end,
+#    })
+#  '';
 
 }
 

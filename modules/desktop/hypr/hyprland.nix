@@ -3,9 +3,10 @@
   services.seatd.enable = true;
   programs.xwayland.enable = true;
   environment.systemPackages = with pkgs; [
-    hypridle
+    wlogout
     hyprland
-    #hyprlock
+    swayidle
+    swaylock-effects
     hyprpaper
     waybar
     brightnessctl

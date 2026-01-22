@@ -1,7 +1,14 @@
 {  pkgs, ... } : {
 
+  #environment.systemPackages = with pkgs; [
+  #  spotify
+  #];
   environment.systemPackages = with pkgs; [
-    spotify
+    (writeShellScriptBin "spotify" ''
+      exec ${pkgs.spotify}/bin/spotify \
+        --enable-features=UseOzonePlatform \
+        --ozone-platform=wayland "$@"
+    '')
   ];
 
 }
