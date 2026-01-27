@@ -11,5 +11,5 @@
     waybar
     brightnessctl
   ];
-  stylix.image = ./neotokyo.png;
+  #stylix.image = ./neotokyo.png;
 }

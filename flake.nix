@@ -2,8 +2,8 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     xremap-flake.url = "github:xremap/nix-flake";
-    nixos-hardware.url = "github:NixOS/nixos-hardware";
-    stylix.url = "github:danth/stylix";
+   # nixos-hardware.url = "github:NixOS/nixos-hardware";
+   # stylix.url = "github:danth/stylix";
     nixvim.url = "github:nix-community/nixvim";
     nixvim.inputs.nixpkgs.follows = "nixpkgs";
 
@@ -28,7 +28,7 @@
           system = x86;
 	  modules = [
 	    ./hosts/dual/configuration.nix
-	    inputs.stylix.nixosModules.stylix
+	   # inputs.stylix.nixosModules.stylix
 	    inputs.nixvim.nixosModules.default
 	  ];
 	};
@@ -40,13 +40,13 @@
 	  ];
 	};
 
-        Surface = lib.nixosSystem {
+        surface = lib.nixosSystem {
           specialArgs = {inherit inputs; };
-          system = x86;
+          system = "x86_64-linux";
 	  modules = [
-            inputs.nixos-hardware.nixosModules.microsoft-surface-common
+           # inputs.nixos-hardware.nixosModules.microsoft-surface-common
             ./hosts/surface/configuration.nix 
-	    ./users/synthia/default.nix
+	    inputs.nixvim.nixosModules.default
 	  ];
         };
 

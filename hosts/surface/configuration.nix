@@ -1,4 +1,4 @@
-{config, pkgs, inputs, nixos-hardware, ...}:{
+{ config, pkgs, inputs, nixos-hardware, ... } : {
   imports = [
     ./hardware-configuration.nix
     ../../modules/services/bluetooth.nix
@@ -22,18 +22,31 @@
     ../../modules/launcher/tofi.nix
     ../../modules/services/syncthing.nix
   ];
-  
-  networking.hostName = "Surface";
-  system.stateVersion = "24.05";
-  programs.zsh.enable = true;
-  environment.systemPackages = with pkgs; [
-    libinput
-    iptsd
-    libwacom
-    xf86_input_wacom
-    gimp 
-  ];
- 
-  services.getty.autologinUser = "synthia";
 
-} 
+  networking.hostName = "surface"; # Define your hostname.
+
+  #services.xserver.enable = true;
+  #services.libinput.enable = true;
+
+  users.users.star = {
+    isNormalUser = true;
+    description = "Star";
+    extraGroups = [ "networkmanager" "wheel" ];
+    packages = with pkgs; [ ];
+  };
+
+   environment.systemPackages = with pkgs; [
+   # libinput
+   # iptsd
+   # libwacom
+   # xf86_input_wacom
+   # gimp
+   # cargo
+   # rustc
+  ];
+
+  #services.iptsd.enable = true; 
+
+  system.stateVersion = "25.05"; # Did you read the comment?
+
+}
