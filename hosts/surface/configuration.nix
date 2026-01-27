@@ -1,5 +1,6 @@
 { config, pkgs, inputs, nixos-hardware, ... } : {
   imports = [
+    <nixos-hardware/microsoft/surface/common>
     ./hardware-configuration.nix
     ../../modules/services/bluetooth.nix
     ../../modules/system/sysdboot.nix
