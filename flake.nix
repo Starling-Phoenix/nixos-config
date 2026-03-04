@@ -1,6 +1,6 @@
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     xremap-flake.url = "github:xremap/nix-flake";
     nixos-hardware.url = "github:NixOS/nixos-hardware";
    # stylix.url = "github:danth/stylix";
@@ -16,7 +16,8 @@
       pkgs = nixpkgs.legacyPackages.${x86};
     in {
      nixosConfigurations = {
-        ollama = lib.nixosSystem {
+        specialArgs = {inherit inputs; };
+	ollama = lib.nixosSystem {
           system = x86;
           modules = [
             ./hosts/ollama/configuration.nix
