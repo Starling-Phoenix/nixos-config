@@ -40,11 +40,11 @@
     ];
 
   networking.hostName = "dual"; 
-
+  users.groups.loop = { };
   users.users.star = {
     isNormalUser = true;
     description = "star";
-    extraGroups = [ "networkmanager" "wheel" ];
+    extraGroups = [ "loop" "networkmanager" "wheel" ];
     packages = with pkgs; [
     
     ];

@@ -1,6 +1,8 @@
 { pkgs, ... } : {
 
   environment.systemPackages = with pkgs; [
+    fuseiso
+    libarchive
     fzf
     zoxide
     tldr
