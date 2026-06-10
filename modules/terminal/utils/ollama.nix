@@ -20,12 +20,15 @@ let
     '';
     fixupPhase = ''
       rpath="$out/lib/ollama/cuda_v13:$out/lib/ollama/cuda_v12:$out/lib/ollama:/run/opengl-driver/lib:${pkgs.stdenv.cc.cc.lib}/lib"
-      for f in $(find $out -type f -name '*.so*') $out/bin/ollama; do
-        if [ -f "$f" ] && readelf -h "$f" 2>/dev/null >/dev/null; then
+      interp="$(cat $NIX_CC/nix-support/dynamic-linker)"
+      for f in $(find $out -type f); do
+        if [ -f "$f" ] && readelf -h "$f" 2>/dev/null | grep -q 'EXEC\|DYN'; then
           patchelf --set-rpath "$rpath" "$f"
         fi
+        if [ -f "$f" ] && readelf -h "$f" 2>/dev/null | grep -q 'EXEC'; then
+          patchelf --set-interpreter "$interp" "$f"
+        fi
       done
-      patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" $out/bin/ollama
     '';
   };
 in {
