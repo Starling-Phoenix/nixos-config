@@ -1,18 +1,15 @@
-{ config, pkgs, ... }:{
-  hardware.graphics = {
-    enable = true;
-  };
+{ config, pkgs, ... }:
 
-  services.xserver.videoDrivers = ["nvidia"];
+{
+  hardware.graphics.enable = true;
+
+  services.xserver.videoDrivers = [ "nvidia" ];
 
   hardware.nvidia = {
     modesetting.enable = true;
-    powerManagement.enable = false;
-    powerManagement.finegrained = false;
+    powerManagement.enable = true;
     open = false;
     nvidiaSettings = true;
-    package = config.boot.kernelPackages.nvidiaPackages.stable;
+    package = config.boot.kernelPackages.nvidiaPackages.legacy_580;
   };
-
-  services.ollama = { enable = true; package = pkgs.ollama-cuda; };
 }

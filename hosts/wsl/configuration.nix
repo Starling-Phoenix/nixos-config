@@ -9,7 +9,6 @@
       ../../modules/dev-tools/python.nix
       ../../modules/dev-tools/git.nix
       ../../modules/dev-tools/rust.nix
-      ../../modules/ai/ollama.nix
       ../../modules/starship/starship.nix
     ];
 }
