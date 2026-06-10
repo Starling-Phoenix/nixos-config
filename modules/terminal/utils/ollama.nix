@@ -13,12 +13,13 @@ let
       zstd -d < $src | tar xf -
     '';
     installPhase = ''
-      install -m755 -D ollama $out/bin/ollama
+      mkdir -p $out/bin $out/lib
+      install -m755 bin/ollama $out/bin/ollama
+      cp -r lib/ollama $out/lib/ollama
     '';
   };
 in {
   environment.systemPackages = [
     ollama-cuda
-    pkgs.cudatoolkit
   ];
 }
