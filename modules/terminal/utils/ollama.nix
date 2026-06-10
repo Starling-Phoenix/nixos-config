@@ -8,10 +8,11 @@ let
       hash = "sha256-NtEE+bnjGND3QuIpH1U+5AeRtfCnuGbjqJbuzXiVaLY=";
     };
     nativeBuildInputs = [ pkgs.zstd pkgs.autoPatchelfHook pkgs.addDriverRunpath ];
-    buildInputs = [ 
-      pkgs.stdenv.cc.cc.lib pkgs.zlib pkgs.openssl
+    buildInputs = [
+      pkgs.stdenv.cc.cc.lib
+      pkgs.zlib
+      pkgs.openssl
       pkgs.vulkan-loader
-      pkgs.linuxPackages.nvidiaPackages.legacy_580
     ];
     sourceRoot = ".";
     unpackPhase = ''
@@ -22,9 +23,10 @@ let
       install -m755 bin/ollama $out/bin/ollama
       cp -r lib/ollama $out/lib/ollama
     '';
-    postFixup = ''
-      patchelf --set-rpath "$out/lib/ollama/cuda_v13:$out/lib/ollama/cuda_v12:$out/lib/ollama:${pkgs.stdenv.cc.cc.lib}/lib:${pkgs.zlib}/lib:${pkgs.vulkan-loader}/lib:${pkgs.linuxPackages.nvidiaPackages.legacy_580}/lib" $out/bin/ollama
-    '';
+    runtimeDependencies = [
+      pkgs.linuxPackages.nvidiaPackages.legacy_580
+      pkgs.vulkan-loader
+    ];
   };
 in {
   environment.systemPackages = [
