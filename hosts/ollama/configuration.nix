@@ -2,6 +2,7 @@
   imports = [
     ./hardware-configuration.nix
     ./drivers.nix
+    ../../modules/terminal/utils/opencode.nix
   ];
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
@@ -43,7 +44,6 @@
     neovim
     tmux
     git
-    opencode
   ];
   services.openssh.enable = true;
   system.stateVersion = "24.11"; 
