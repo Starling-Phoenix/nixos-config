@@ -1,6 +1,6 @@
-{ pkgs, lib, config, ... }:
+{ pkgs, ... }:
 let
-  ollama-cuda-bin = pkgs.stdenv.mkDerivation {
+  ollama-cuda = pkgs.stdenv.mkDerivation {
     name = "ollama-cuda-bin";
     version = "0.30.5";
     src = pkgs.fetchurl {
@@ -17,8 +17,8 @@ let
     '';
   };
 in {
-  environment.systemPackages = with pkgs; [
-    ollama-cuda-bin
-    cudatoolkit
+  environment.systemPackages = [
+    ollama-cuda
+    pkgs.cudatoolkit
   ];
 }
