@@ -41,6 +41,17 @@
   programs.firefox.enable = true;
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   nixpkgs.config.allowUnfree = true;
+  security.sudo.extraRules = [
+    {
+      groups = [ "wheel" ];
+      commands = [
+        {
+          command = "*bin/nixos-rebuild test*";
+          options = [ "NOPASSWD" ];
+        }
+      ];
+    }
+  ];
   environment.systemPackages = with pkgs; [
     neovim
     tmux
