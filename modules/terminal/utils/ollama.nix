@@ -7,8 +7,12 @@ let
       url = "https://github.com/ollama/ollama/releases/download/v0.30.5/ollama-linux-amd64.tar.zst";
       hash = "sha256-NtEE+bnjGND3QuIpH1U+5AeRtfCnuGbjqJbuzXiVaLY=";
     };
-    nativeBuildInputs = [ pkgs.zstd pkgs.autoPatchelfHook ];
-    buildInputs = [ pkgs.stdenv.cc.cc.lib pkgs.zlib pkgs.openssl ];
+    nativeBuildInputs = [ pkgs.zstd pkgs.autoPatchelfHook pkgs.addDriverRunpath ];
+    buildInputs = [ 
+      pkgs.stdenv.cc.cc.lib pkgs.zlib pkgs.openssl
+      pkgs.vulkan-loader
+      pkgs.linuxPackages.nvidiaPackages.legacy_580
+    ];
     sourceRoot = ".";
     unpackPhase = ''
       zstd -d < $src | tar xf -
@@ -19,7 +23,7 @@ let
       cp -r lib/ollama $out/lib/ollama
     '';
     postFixup = ''
-      patchelf --set-rpath "$out/lib/ollama/cuda_v13:$out/lib/ollama:${pkgs.stdenv.cc.cc.lib}/lib:${pkgs.zlib}/lib" $out/bin/ollama
+      patchelf --set-rpath "$out/lib/ollama/cuda_v13:$out/lib/ollama/cuda_v12:$out/lib/ollama:${pkgs.stdenv.cc.cc.lib}/lib:${pkgs.zlib}/lib:${pkgs.vulkan-loader}/lib:${pkgs.linuxPackages.nvidiaPackages.legacy_580}/lib" $out/bin/ollama
     '';
   };
 in {
