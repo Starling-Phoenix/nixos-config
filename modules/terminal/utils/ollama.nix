@@ -7,7 +7,7 @@ let
       url = "https://github.com/ollama/ollama/releases/download/v0.30.5/ollama-linux-amd64.tar.zst";
       hash = "sha256-NtEE+bnjGND3QuIpH1U+5AeRtfCnuGbjqJbuzXiVaLY=";
     };
-    nativeBuildInputs = [ pkgs.zstd pkgs.patchelf ];
+    nativeBuildInputs = [ pkgs.zstd pkgs.patchelf pkgs.binutils ];
     buildInputs = [ pkgs.stdenv.cc.cc.lib ];
     sourceRoot = ".";
     unpackPhase = ''
@@ -20,11 +20,12 @@ let
     '';
     fixupPhase = ''
       rpath="$out/lib/ollama/cuda_v13:$out/lib/ollama/cuda_v12:$out/lib/ollama:/run/opengl-driver/lib:${pkgs.stdenv.cc.cc.lib}/lib"
-      for f in $out/bin/ollama $out/lib/ollama/*.so $out/lib/ollama/*/*.so; do
+      for f in $(find $out -type f -name '*.so*') $out/bin/ollama; do
         if [ -f "$f" ] && readelf -h "$f" 2>/dev/null >/dev/null; then
           patchelf --set-rpath "$rpath" "$f"
         fi
       done
+      patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" $out/bin/ollama
     '';
   };
 in {
