@@ -7,7 +7,8 @@ let
       url = "https://github.com/ollama/ollama/releases/download/v0.30.5/ollama-linux-amd64.tar.zst";
       hash = "sha256-NtEE+bnjGND3QuIpH1U+5AeRtfCnuGbjqJbuzXiVaLY=";
     };
-    nativeBuildInputs = [ pkgs.zstd ];
+    nativeBuildInputs = [ pkgs.zstd pkgs.autoPatchelfHook ];
+    buildInputs = [ pkgs.stdenv.cc.cc.lib pkgs.zlib pkgs.openssl ];
     sourceRoot = ".";
     unpackPhase = ''
       zstd -d < $src | tar xf -
@@ -16,6 +17,9 @@ let
       mkdir -p $out/bin $out/lib
       install -m755 bin/ollama $out/bin/ollama
       cp -r lib/ollama $out/lib/ollama
+    '';
+    postFixup = ''
+      patchelf --set-rpath "$out/lib/ollama/cuda_v13:$out/lib/ollama:${pkgs.stdenv.cc.cc.lib}/lib:${pkgs.zlib}/lib" $out/bin/ollama
     '';
   };
 in {
