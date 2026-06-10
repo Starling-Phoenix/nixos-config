@@ -3,6 +3,7 @@
     ./hardware-configuration.nix
     ./drivers.nix
     ../../modules/terminal/utils/opencode.nix
+    ../../modules/terminal/utils/ollama.nix
   ];
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
