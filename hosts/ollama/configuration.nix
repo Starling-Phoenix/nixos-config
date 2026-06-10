@@ -2,7 +2,7 @@
   imports = [
     ./hardware-configuration.nix
     ./drivers.nix
-    ../../modules/terminal/utils/opencode.nix
+    ../../modules/opencode/opencode.nix
     ../../modules/terminal/utils/ollama.nix
   ];
   boot.loader.systemd-boot.enable = true;
