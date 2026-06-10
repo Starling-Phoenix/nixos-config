@@ -46,7 +46,7 @@
       groups = [ "wheel" ];
       commands = [
         {
-          command = "*bin/nixos-rebuild test*";
+          command = "/run/current-system/sw/bin/nixos-rebuild test*";
           options = [ "NOPASSWD" ];
         }
       ];
