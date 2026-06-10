@@ -25,7 +25,7 @@ Custom derivation for ollama CUDA binary (pre-built from GitHub releases, v0.30.
 - Uses `nvidiaPackages.legacy_580` instead of `production` (GTX 1070 Ti requires legacy driver 580.x)
 
 ### `hosts/ollama/configuration.nix`
-- Imports: `hardware-configuration.nix`, `drivers.nix`, utils/opencode.nix, utils/ollama.nix
+- Imports: `hardware-configuration.nix`, `drivers.nix`, `../../modules/opencode/opencode.nix`, `../../modules/terminal/utils/ollama.nix`
 - Added `security.sudo.extraRules` for passwordless `nixos-rebuild test`:
   ```nix
   security.sudo.extraRules = [{
@@ -37,14 +37,21 @@ Custom derivation for ollama CUDA binary (pre-built from GitHub releases, v0.30.
   }];
   ```
   - Only `test*` subcommand (no `switch`, `boot`, `build` without password)
-  - Uses absolute path to match what shell resolves via PATH
+  - Uses absolute PATH-resolved path (not the nix store path) so sudo matches what the shell invokes
 
-### `hosts/ollama/aider.nix` — **deleted**
-### `hosts/wsl/configuration.nix` — cleaned AI module imports
-### `modules/ai/` — entire directory **deleted**
-### `modules/services/ollama.nix` — **deleted**
-### `modules/services/opencode.nix` — **deleted**
-### `modules/opencode/opencode.nix` — created as package-only module
+### `modules/opencode/opencode.nix`
+- Created as a package-only module for opencode
+- Moved from `modules/terminal/utils/opencode.nix` to dedicated `modules/opencode/` directory
+
+### `modules/opencode/session-summary-20260610.md`
+- This file — full session summary for feeding to qwen as baseline context
+
+### Removed
+- `hosts/ollama/aider.nix` — deleted
+- `modules/ai/` — entire directory deleted
+- `modules/services/ollama.nix` — deleted
+- `modules/services/opencode.nix` — deleted
+- `hosts/wsl/configuration.nix` — cleaned stale AI module imports
 
 ### `~/.config/opencode/opencode.jsonc`
 Set `model: "ollama/qwen3:8b"` to switch from cloud to local inference.
@@ -64,6 +71,10 @@ Set `model: "ollama/qwen3:8b"` to switch from cloud to local inference.
 - Remaining 28 layers run on CPU
 - Partial offloading — correct responses but slower generation
 
+### Passwordless sudo
+- `sudo -n` NOPASSWD only works for `nixos-rebuild test*` via the wrapper path `/run/current-system/sw/bin/nixos-rebuild`
+- `nixos-rebuild switch` and `boot` still require a password
+
 ### Why Pre-built Binary Instead of nixpkgs `ollama-cuda`
 - Source build via `pkgs.ollama-cuda` fails — CUDA compiler tools (`ptxas`, `fatbinary`, `cicc`) segfault during build
 
@@ -73,21 +84,25 @@ fba6210 fix: patch interpreter on all binaries in ollama bundle
 621923b fix: set interpreter for ollama binary
 379c9ff fix: manual RPATH for ollama CUDA binary
 bc36980 fix: ignore libcuda.so.1 at build time, use runtimeDependencies instead
-4a4e673 fix: use glob path for nixos-rebuild sudo rule
+4a4e673 fix: use glob path for nixos-rebuild sudo rule (failed — * not allowed in sudoers)
 1d830c1 fix: use absolute path for nixos-rebuild sudo rule
+fcd8f83 refactor: move opencode to dedicated module dir
 ```
 
-## Build Command
+## Build Commands
 ```bash
+# Test (no password needed after rule activated):
 sudo -n nixos-rebuild test --flake /home/star/.nixos-config#ollama
+
+# Switch (requires password):
+sudo nixos-rebuild switch --flake /home/star/.nixos-config#ollama
 ```
-- `-n` flag works because of NOPASSWD sudo rule
-- No password needed after the rule was activated
 
 ## Verify GPU Usage
 ```bash
 ollama serve &
-curl -s http://localhost:11434/api/chat -d '{"model":"qwen3:8b","messages":[{"role":"user","content":"hi"}],"stream":false}'
+curl -s http://localhost:11434/api/chat \
+  -d '{"model":"qwen3:8b","messages":[{"role":"user","content":"hi"}],"stream":false}'
 nvidia-smi
 ```
 Look for `llama-server` process under "Processes" in `nvidia-smi` output.
