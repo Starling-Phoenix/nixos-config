@@ -7,6 +7,7 @@
     ../../modules/containers/nginx.nix
     ../../modules/containers/nginx-proxymanager.nix
     ../../modules/containers/adguardhome.nix
+    ../../modules/containers/homeassistant.nix
     ../../modules/system/sysdboot.nix
     ../../modules/system/networking.nix
     ../../modules/system/locale.nix
@@ -41,5 +42,6 @@
   services.nginx-container.enable = false;
   services.nginx-proxymanager.enable = true;
   services.adguardhome-container.enable = true;
+  services.homeassistant.enable = true;
   system.stateVersion = "24.11";
 }
