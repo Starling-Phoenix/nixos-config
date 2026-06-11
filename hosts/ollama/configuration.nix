@@ -60,7 +60,7 @@
     git
   ];
   services.openssh.enable = true;
-  services.nginx-container.enable = true;
+  services.nginx-container.enable = false;
   services.nginx-proxymanager.enable = true;
   system.stateVersion = "24.11"; 
 }
