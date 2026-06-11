@@ -5,7 +5,6 @@
     nixos-hardware.url = "github:NixOS/nixos-hardware";
    # stylix.url = "github:danth/stylix";
     nixvim.url = "github:nix-community/nixvim";
-    nixvim.inputs.nixpkgs.follows = "nixpkgs";
 
   };
  

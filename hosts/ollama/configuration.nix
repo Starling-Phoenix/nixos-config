@@ -28,9 +28,6 @@
     description = "star";
     extraGroups = [ "networkmanager" "wheel" ];
   };
-  users.users.gdm-greeter-2.uid = 60580;
-  users.users.gdm-greeter-3.uid = 60581;
-  users.users.gdm-greeter-4.uid = 60582;
   security.sudo.extraRules = [
     {
       groups = [ "wheel" ];
