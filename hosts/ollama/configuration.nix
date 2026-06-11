@@ -4,6 +4,8 @@
     ./drivers.nix
     ../../modules/opencode/opencode.nix
     ../../modules/terminal/utils/ollama.nix
+    ../../modules/containers/nginx.nix
+    ../../modules/containers/nginx-proxymanager.nix
   ];
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
@@ -58,5 +60,7 @@
     git
   ];
   services.openssh.enable = true;
+  services.nginx-container.enable = true;
+  services.nginx-proxymanager.enable = true;
   system.stateVersion = "24.11"; 
 }
