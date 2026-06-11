@@ -36,7 +36,6 @@
         fzf-native.enable = true;
         file-browser.enable = true;
         ui-select.enable = true;
-        dap.enable = true;
         zoxide.enable = true;
         project.enable = true;
         media-files.enable = true;
@@ -53,7 +52,6 @@
       ############################
       render-markdown.enable = true;
       table-mode.enable = true;
-      knap.enable = true;
       telekasten.enable = true;
 
       ############################
@@ -127,7 +125,9 @@
       ## Misc
       ############################
       harpoon.enable = true;
-      dadbod.enable = true;
+      vim-dadbod.enable = true;
+      vim-dadbod-completion.enable = true;
+      vim-dadbod-ui.enable = true;
     };
   };
   

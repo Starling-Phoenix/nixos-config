@@ -7,7 +7,7 @@
       ../../modules/system/shell.nix
       ../../modules/system/nix.nix
       ../../modules/dev-tools/python.nix
-      ../../modules/dev-tools/git.nix
+      ../../modules/terminal/utils/git.nix
       ../../modules/dev-tools/rust.nix
       ../../modules/starship/starship.nix
     ];

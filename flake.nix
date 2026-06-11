@@ -21,6 +21,7 @@
           system = x86;
           modules = [
             ./hosts/ollama/configuration.nix
+	    inputs.nixvim.nixosModules.default
           ];
         };
 	
