@@ -6,6 +6,7 @@
     ../../modules/terminal/utils/ollama.nix
     ../../modules/containers/nginx.nix
     ../../modules/containers/nginx-proxymanager.nix
+    ../../modules/containers/adguardhome.nix
   ];
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
@@ -62,5 +63,6 @@
   services.openssh.enable = true;
   services.nginx-container.enable = false;
   services.nginx-proxymanager.enable = true;
+  services.adguardhome-container.enable = true;
   system.stateVersion = "24.11"; 
 }
