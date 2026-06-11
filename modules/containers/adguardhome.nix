@@ -6,7 +6,7 @@ in {
   options.services.adguardhome-container = {
     enable = mkEnableOption "AdGuard Home DNS sinkhole";
 
-    port = mkOption {
+    dnsPort = mkOption {
       type = types.port;
       default = 53;
       description = "DNS port";
@@ -22,14 +22,20 @@ in {
   config = mkIf cfg.enable {
     services.adguardhome = {
       enable = true;
+      host = "0.0.0.0";
+      port = cfg.adminPort;
+      openFirewall = true;
       mutableSettings = true;
       settings = {
-        bind_host = "0.0.0.0";
-        bind_port = cfg.adminPort;
-        dns.bind_host = "0.0.0.0";
-        dns.port = cfg.port;
-        dhcp.enabled = false;
-        filtering.enabled = true;
+        dns = {
+          port = cfg.dnsPort;
+          bind_host = "0.0.0.0";
+          bootstrap_dns = [ "1.1.1.1" "9.9.9.9" ];
+          upstream_dns = [ "https://cloudflare-dns.com/dns-query" "https://dns.quad9.net/dns-query" ];
+        };
+        filtering = {
+          enabled = true;
+        };
         filters = [
           {
             enabled = true;
@@ -38,11 +44,9 @@ in {
             id = 1;
           }
         ];
-        user_rules = [];
       };
     };
 
-    networking.firewall.allowedTCPPorts = [ cfg.adminPort ];
-    networking.firewall.allowedUDPPorts = [ cfg.port ];
+    networking.firewall.allowedUDPPorts = [ cfg.dnsPort ];
   };
 }
