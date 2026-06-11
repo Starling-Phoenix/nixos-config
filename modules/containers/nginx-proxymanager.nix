@@ -32,22 +32,21 @@ in {
   };
 
   config = mkIf cfg.enable {
-    virtualisation.oci-containers = {
-      enable = true;
-      backend = "docker";
-      containers.nginx-proxymanager = {
-        image = "jc21/nginx-proxy-manager:latest";
-        autoStart = true;
-        ports = [
-          "${toString cfg.httpPort}:80"
-          "${toString cfg.httpsPort}:443"
-          "${toString cfg.adminPort}:81"
-        ];
-        volumes = [
-          "${cfg.dataDir}/data:/data"
-          "${cfg.dataDir}/letsencrypt:/etc/letsencrypt"
-        ];
-      };
+    virtualisation.docker.enable = true;
+    virtualisation.oci-containers.backend = "docker";
+
+    virtualisation.oci-containers.containers.nginx-proxymanager = {
+      image = "jc21/nginx-proxy-manager:latest";
+      autoStart = true;
+      ports = [
+        "${toString cfg.httpPort}:80"
+        "${toString cfg.httpsPort}:443"
+        "${toString cfg.adminPort}:81"
+      ];
+      volumes = [
+        "${cfg.dataDir}/data:/data"
+        "${cfg.dataDir}/letsencrypt:/etc/letsencrypt"
+      ];
     };
 
     networking.firewall.allowedTCPPorts = [
