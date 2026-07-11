@@ -18,12 +18,6 @@
       treesitter = {
         enable = true;
 
-        ensureInstalled = [
-          "lua" "vim" "vimdoc" "bash" "python" "javascript" "typescript"
-          "json" "yaml" "html" "css" "markdown" "markdown_inline"
-          "regex" "c" "cpp" "rust" "go"
-        ];
-
         highlight.enable = true;
         indent.enable = true;
       };
@@ -51,7 +45,6 @@
       ## Markdown
       ############################
       render-markdown.enable = true;
-      table-mode.enable = true;
       telekasten.enable = true;
 
       ############################
@@ -83,17 +76,11 @@
       ############################
       cmp = {
         enable = true;
-        sources = [
+        autoEnableSources = true;
+        settings.sources = [
           { name = "nvim_lsp"; }
           { name = "buffer"; }
           { name = "path"; }
-          { name = "cmdline"; }
-          { name = "nvim_lua"; }
-          { name = "dictionary"; }
-          { name = "calc"; }
-          { name = "spell"; }
-          { name = "treesitter"; }
-          { name = "latex_symbols"; }
         ];
       };
 

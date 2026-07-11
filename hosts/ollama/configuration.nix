@@ -26,7 +26,7 @@
   users.users.star = {
     isNormalUser = true;
     description = "star";
-    extraGroups = [ "networkmanager" "wheel" ];
+    extraGroups = [ "docker" "networkmanager" "wheel" ];
   };
   security.sudo.extraRules = [
     {
