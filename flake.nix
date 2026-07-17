@@ -24,6 +24,7 @@
             ./hosts/ollama/configuration.nix
 	    inputs.nixvim.nixosModules.default
             home-manager.nixosModules.home-manager
+            ./modules/home/default.nix
             ./hosts/ollama/home.nix
           ];
         };
@@ -36,6 +37,7 @@
 	   # inputs.stylix.nixosModules.stylix
 	    inputs.nixvim.nixosModules.default
             home-manager.nixosModules.home-manager
+            ./modules/home/default.nix
 	    ./hosts/dual/home.nix
 	  ];
 	};
@@ -45,6 +47,7 @@
 	  modules = [
 	    ./hosts/wsl/configuration.nix
             home-manager.nixosModules.home-manager
+            ./modules/home/default.nix
 	    ./hosts/wsl/home.nix
 	  ];
 	};
@@ -57,6 +60,7 @@
             ./hosts/surface/configuration.nix 
 	    inputs.nixvim.nixosModules.default
             home-manager.nixosModules.home-manager
+            ./modules/home/default.nix
 	    ./hosts/surface/home.nix
 	  ];
         };

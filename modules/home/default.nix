@@ -1,7 +1,17 @@
-{ config, pkgs, ... }: {
-  home.stateVersion = "24.11";
-  programs.home-manager.enable = true;
+{ config, lib, pkgs, ... }:
+with lib;
+let
+  cfg = config.my.home;
+in {
+  options.my.home = {
+    enable = mkEnableOption "user home-manager configurations";
+  };
 
-  programs.bash.enable = true;
-  programs.git.enable = true;
+  config = mkIf cfg.enable {
+    home-manager.users.star.imports = [
+      ./git.nix
+      ./tmux.nix
+      ./shell.nix
+    ];
+  };
 }
