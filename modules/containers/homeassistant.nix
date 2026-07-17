@@ -14,7 +14,11 @@ in {
   };
 
   config = mkIf cfg.enable {
-    virtualisation.docker.enable = true;
+    assertions = [{
+      assertion = config.services.docker-container.enable;
+      message = "Home Assistant requires services.docker-container.enable";
+    }];
+
     virtualisation.oci-containers.backend = "docker";
 
     virtualisation.oci-containers.containers.homeassistant = {

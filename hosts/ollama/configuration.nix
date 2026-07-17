@@ -21,6 +21,7 @@
     ../../modules/terminal/utils/git.nix
     ../../modules/terminal/utils/tmux.nix
     ../../modules/terminal/editors/nvim.nix
+    ../../modules/virt/docker.nix
   ];
   networking.hostName = "nixos";
   users.users.star = {
@@ -40,6 +41,7 @@
     }
   ];
   services.nginx-container.enable = false;
+  services.docker-container.enable = true;
   services.nginx-proxymanager.enable = true;
   services.adguardhome-container.enable = true;
   services.homeassistant.enable = true;

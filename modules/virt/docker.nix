@@ -1,22 +1,34 @@
-{ config, pkgs, lib, ... }:
+{ config, lib, pkgs, ... }:
+with lib;
+let
+  cfg = config.services.docker-container;
+in {
+  options.services.docker-container = {
+    enable = mkEnableOption "Docker daemon";
 
-{
-  virtualisation.docker.enable = true;
+    extraPackages = mkOption {
+      type = types.listOf types.package;
+      default = with pkgs; [ docker-compose ];
+      description = "Extra Docker-related packages";
+    };
+  };
 
-  users.groups.docker.members = [ "star" ];
+  config = mkIf cfg.enable {
+    virtualisation.docker.enable = true;
 
-  environment.systemPackages = with pkgs; [
-    docker
-    docker-compose
-  ];
+    users.groups.docker.members = [ "star" ];
 
-  systemd.services.docker = {
-    description = "Docker Daemon";
-    after = [ "network.target" ];
-    wantedBy = [ "multi-user.target" ];
-    serviceConfig = {
-      Restart = "always";
+    environment.systemPackages = with pkgs; [
+      docker
+    ] ++ cfg.extraPackages;
+
+    systemd.services.docker = {
+      description = "Docker Daemon";
+      after = [ "network.target" ];
+      wantedBy = [ "multi-user.target" ];
+      serviceConfig = {
+        Restart = "always";
+      };
     };
   };
 }
-

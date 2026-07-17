@@ -32,7 +32,11 @@ in {
   };
 
   config = mkIf cfg.enable {
-    virtualisation.docker.enable = true;
+    assertions = [{
+      assertion = config.services.docker-container.enable;
+      message = "nginx-proxymanager requires services.docker-container.enable";
+    }];
+
     virtualisation.oci-containers.backend = "docker";
 
     virtualisation.oci-containers.containers.nginx-proxymanager = {
