@@ -24,6 +24,7 @@
     ../../modules/virt/docker.nix
   ];
   networking.hostName = "nixos";
+  environment.systemPackages = with pkgs; [ rustdesk-flutter ];
   users.users.star = {
     isNormalUser = true;
     description = "star";
@@ -42,6 +43,16 @@
   ];
   services.nginx-container.enable = false;
   services.docker-container.enable = true;
+  services.rustdesk-server = {
+    enable = true;
+    openFirewall = true;
+    signal = {
+      relayHosts = [ "10.0.0.10" ];
+      extraArgs = [ "-k" "_" ];
+    };
+    relay.extraArgs = [ "-k" "_" ];
+  };
+  nixpkgs.config.allowUnfree = true;
   services.nginx-proxymanager.enable = true;
   services.adguardhome-container.enable = true;
   services.homeassistant.enable = true;
