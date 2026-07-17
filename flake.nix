@@ -5,10 +5,12 @@
     nixos-hardware.url = "github:NixOS/nixos-hardware";
    # stylix.url = "github:danth/stylix";
     nixvim.url = "github:nix-community/nixvim";
+    home-manager.url = "github:nix-community/home-manager";
+    home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
   };
  
-  outputs = { self, nixpkgs, nixos-hardware, ... }@inputs:
+  outputs = { self, nixpkgs, nixos-hardware, home-manager, ... }@inputs:
     let
       x86 = "x86_64-linux";
       lib = nixpkgs.lib;
@@ -21,6 +23,8 @@
           modules = [
             ./hosts/ollama/configuration.nix
 	    inputs.nixvim.nixosModules.default
+            home-manager.nixosModules.home-manager
+            ./hosts/ollama/home.nix
           ];
         };
 	
@@ -31,6 +35,8 @@
 	    ./hosts/dual/configuration.nix
 	   # inputs.stylix.nixosModules.stylix
 	    inputs.nixvim.nixosModules.default
+            home-manager.nixosModules.home-manager
+	    ./hosts/dual/home.nix
 	  ];
 	};
         
@@ -38,6 +44,8 @@
 	  system = x86;
 	  modules = [
 	    ./hosts/wsl/configuration.nix
+            home-manager.nixosModules.home-manager
+	    ./hosts/wsl/home.nix
 	  ];
 	};
 
@@ -48,6 +56,8 @@
             nixos-hardware.nixosModules.microsoft-surface-common
             ./hosts/surface/configuration.nix 
 	    inputs.nixvim.nixosModules.default
+            home-manager.nixosModules.home-manager
+	    ./hosts/surface/home.nix
 	  ];
         };
 
