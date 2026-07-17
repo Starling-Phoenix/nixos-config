@@ -24,7 +24,6 @@
     ../../modules/virt/docker.nix
   ];
   networking.hostName = "nixos";
-  environment.systemPackages = with pkgs; [ rustdesk-flutter ];
   users.users.star = {
     isNormalUser = true;
     description = "star";

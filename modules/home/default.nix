@@ -12,6 +12,7 @@ in {
       ./git.nix
       ./tmux.nix
       ./shell.nix
+      ./rustdesk.nix
     ];
   };
 }
