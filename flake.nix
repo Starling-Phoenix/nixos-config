@@ -46,7 +46,6 @@
           inherit system;
           specialArgs = { inherit inputs; };
           modules = [
-            nixos-hardware.nixosModules.microsoft-surface-common
             ./hosts/surface/configuration.nix
             inputs.nixvim.nixosModules.default
             home-manager.nixosModules.home-manager
