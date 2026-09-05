@@ -1,54 +1,39 @@
-{ config, pkgs, ... }:{
-  imports = [ 
-    <nixos-hardware/microsoft/surface/common>
+{ config, pkgs, ... } : {
+  imports = [
     ./hardware-configuration.nix
+    ../../modules/services/bluetooth.nix
+    ../../modules/system/sysdboot.nix
+    ../../modules/desktop/hypr/hyprland.nix
+    ../../modules/system/networking.nix
+    ../../modules/system/nix.nix
+    ../../modules/system/shell.nix
+    ../../modules/system/locale.nix
+    ../../modules/audio/audio.nix
+    ../../modules/desktop/wlclip.nix
+    ../../modules/desktop/xkb.nix
+    ../../modules/services/openssh.nix
+    ../../modules/browser/firefox.nix
+    ../../modules/packages/gimp.nix
+    ../../modules/opencode/opencode.nix
+    ../../modules/terminal/alacritty.nix
+    ../../modules/terminal/editors/nvim.nix
+    ../../modules/terminal/utils/git.nix
+    ../../modules/terminal/utils/htop.nix
+    ../../modules/terminal/utils/tmux.nix
+    ../../modules/terminal/utils/tree.nix
+    ../../modules/launcher/tofi.nix
+    ../../modules/services/syncthing.nix
   ];
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
-  networking.hostName = "nixos"; # Define your hostname.
-  networking.networkmanager.enable = true;
-  time.timeZone = "America/Regina";
-  i18n.defaultLocale = "en_CA.UTF-8";
-  services.xserver.enable = true;
-  services.xserver.displayManager.gdm.enable = true;
-  services.xserver.desktopManager.gnome.enable = true;
-  services.xserver.xkb = {
-    layout = "us";
-    variant = "";
-  };
-  services.printing.enable = true;
-  services.pulseaudio.enable = false;
-  security.rtkit.enable = true;
-  services.pipewire = {
-    enable = true;
-    alsa.enable = true;
-    alsa.support32Bit = true;
-    pulse.enable = true;
-  };
-  services.libinput.enable = true;
-  users.users.surface = {
+
+  networking.hostName = "surface"; # Define your hostname.
+
+  users.users.star = {
     isNormalUser = true;
-    description = "surface";
+    description = "Star";
     extraGroups = [ "networkmanager" "wheel" ];
-    packages = with pkgs; [ ];
+    packages = with pkgs; [ vlc ];
   };
-  services.displayManager.autoLogin.enable = true;
-  services.displayManager.autoLogin.user = "surface";
-  systemd.services."getty@tty1".enable = false;
-  systemd.services."autovt@tty1".enable = false;
-  programs.firefox.enable = true;
-  nixpkgs.config.allowUnfree = true;
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
-  environment.systemPackages = with pkgs; [
-    neovim
-    wl-clipboard
-    gimp
-    vlc
-    git
-    opencode
-  ];
-  
-  services.iptsd.enable = true;
-  services.openssh.enable = true;
+
   system.stateVersion = "25.05";
+
 }
