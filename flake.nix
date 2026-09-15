@@ -49,9 +49,9 @@
             nixos-hardware.nixosModules.microsoft-surface-common
             ./hosts/surface/configuration.nix
             inputs.nixvim.nixosModules.default
-            home-manager.nixosModules.home-manager
-            ./modules/home/default.nix
-            ./hosts/surface/home.nix
+           # home-manager.nixosModules.home-manager
+           # ./modules/home/default.nix
+           # ./hosts/surface/home.nix
           ];
         };
         wsl = lib.nixosSystem {
